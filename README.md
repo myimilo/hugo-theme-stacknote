@@ -304,6 +304,15 @@ cover:
 
 Stacknote creates 480, 800, and 1200 pixel WebP variants. Local cover files must be available through Hugo's asset pipeline; placing them only under `static/` prevents responsive processing.
 
+If the cover is a diagram or contains text that should stay sharp, set `originalInArticle: true`. The article page then shows the original file at its intrinsic size; list cards still use the resized variants:
+
+```yaml
+cover:
+  image: images/architecture-diagram.webp
+  alt: A diagram of the article's main system.
+  originalInArticle: true
+```
+
 ### Remote covers
 
 Remote images are also accepted:

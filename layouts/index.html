@@ -34,7 +34,7 @@
         <div class="featured__text">
           <div class="featured__tag">{{ i18n "featured" }}</div>
           <h2 class="featured__title">{{ .Title }}</h2>
-          <p class="featured__excerpt">{{ .Params.description | default .Params.summary | default .Summary | plainify | truncate 150 }}</p>
+          <p class="featured__excerpt">{{ .Description | default .Params.summary | default .Summary | plainify | truncate 150 }}</p>
           <div class="featured__meta">{{ partial "post-meta.html" . }}</div>
           <div class="featured__more">{{ i18n "continueReading" }} →</div>
         </div>

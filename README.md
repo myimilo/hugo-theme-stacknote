@@ -279,12 +279,15 @@ lastmod: 2026-07-14
 description: A unique description for search and social previews.
 tags: [Hugo, Engineering]
 slug: field-tested-technical-article
-cover:
-  image: images/article-cover.png
-  alt: A descriptive explanation of the cover image.
-  hiddenInSingle: false
+params:
+  cover:
+    image: images/article-cover.png
+    alt: A descriptive explanation of the cover image.
+    hiddenInSingle: false
 ---
 ```
+
+Custom parameters such as `cover` go under `params`, following Hugo's front matter convention. A top-level `cover:` key also works.
 
 `description` is recommended for article cards, search results, and metadata. If it is missing, Stacknote falls back to `summary` and then Hugo's generated page summary.
 
@@ -299,9 +302,10 @@ assets/images/article-cover.png
 Use the asset-relative path in front matter:
 
 ```yaml
-cover:
-  image: images/article-cover.png
-  alt: A diagram of the article's main system.
+params:
+  cover:
+    image: images/article-cover.png
+    alt: A diagram of the article's main system.
 ```
 
 Stacknote creates 480, 800, and 1200 pixel WebP variants. Local cover files must be available through Hugo's asset pipeline; placing them only under `static/` prevents responsive processing.
@@ -309,10 +313,11 @@ Stacknote creates 480, 800, and 1200 pixel WebP variants. Local cover files must
 If the cover is a diagram or contains text that should stay sharp, set `originalInArticle: true`. The article page then shows the original file at its intrinsic size; list cards still use the resized variants:
 
 ```yaml
-cover:
-  image: images/architecture-diagram.webp
-  alt: A diagram of the article's main system.
-  originalInArticle: true
+params:
+  cover:
+    image: images/architecture-diagram.webp
+    alt: A diagram of the article's main system.
+    originalInArticle: true
 ```
 
 ### Remote covers
@@ -320,9 +325,10 @@ cover:
 Remote images are also accepted:
 
 ```yaml
-cover:
-  image: https://images.example.com/article-cover.jpg
-  alt: A remote article cover.
+params:
+  cover:
+    image: https://images.example.com/article-cover.jpg
+    alt: A remote article cover.
 ```
 
 Remote images are rendered directly and cannot receive Hugo's local resizing or WebP conversion.

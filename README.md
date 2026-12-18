@@ -177,18 +177,20 @@ Tags are generated automatically from article front matter. Add the utility page
 menu:
   main:
     - name: Archive
-      url: /archives/
+      pageRef: /archives
       weight: 10
     - name: Search
-      url: /search/
+      pageRef: /search
       weight: 20
     - name: Tags
-      url: /tags/
+      pageRef: /tags
       weight: 30
     - name: About
-      url: /about/
+      pageRef: /about
       weight: 40
 ```
+
+Use `pageRef` for pages inside the site so the header can mark the current page, and `url` for external links.
 
 Start the development server:
 

@@ -6,7 +6,7 @@
   <div class="post-card__body">
     {{ with $page.Params.tags }}<div class="post-card__tag">{{ index . 0 }}</div>{{ end }}
     <h{{ if eq $variant "mini" }}3{{ else }}2{{ end }} class="post-card__title">{{ $page.Title }}</h{{ if eq $variant "mini" }}3{{ else }}2{{ end }}>
-    {{ if ne $variant "mini" }}<p class="post-card__excerpt">{{ $page.Params.description | default $page.Params.summary | default $page.Summary | plainify | truncate 120 }}</p>{{ end }}
+    {{ if ne $variant "mini" }}<p class="post-card__excerpt">{{ $page.Description | default $page.Params.summary | default $page.Summary | plainify | truncate 120 }}</p>{{ end }}
     <div class="post-card__meta">{{ partial "post-meta.html" $page }}</div>
   </div>
 </a>

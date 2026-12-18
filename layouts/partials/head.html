@@ -9,7 +9,7 @@
 {{- if gt $pageNumber 1 -}}
   {{- $pageTitle = printf "%s – Page %d" .Title $pageNumber -}}
 {{- end -}}
-{{- $description := .Params.description | default .Params.summary -}}
+{{- $description := .Description | default .Params.summary -}}
 {{- if and (not $description) .IsPage -}}
   {{- $description = .Summary | plainify | htmlUnescape | truncate 170 -}}
 {{- end -}}

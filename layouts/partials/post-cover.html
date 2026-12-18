@@ -11,6 +11,10 @@
   <div class="{{ $class }} post-cover">
     {{- if $cover.remote -}}
     <img src="{{ $cover.src | safeURL }}" alt="{{ $alt }}" loading="{{ if $eager }}eager{{ else }}lazy{{ end }}"{{ if $eager }} fetchpriority="high"{{ end }} decoding="async">
+    {{- else if and $cover.found $informative $page.Params.cover.originalInArticle -}}
+    {{- with resources.Get $cover.src -}}
+    <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $alt }}" loading="{{ if $eager }}eager{{ else }}lazy{{ end }}"{{ if $eager }} fetchpriority="high"{{ end }} decoding="async">
+    {{- end -}}
     {{- else if $cover.found -}}
     <img src="{{ $cover.medium.RelPermalink }}" srcset="{{ $cover.small.RelPermalink }} 480w, {{ $cover.medium.RelPermalink }} 800w, {{ $cover.large.RelPermalink }} 1200w" sizes="(max-width: 46rem) 100vw, 50vw" width="{{ $cover.medium.Width }}" height="{{ $cover.medium.Height }}" alt="{{ $alt }}" loading="{{ if $eager }}eager{{ else }}lazy{{ end }}"{{ if $eager }} fetchpriority="high"{{ end }} decoding="async">
     {{- else -}}
